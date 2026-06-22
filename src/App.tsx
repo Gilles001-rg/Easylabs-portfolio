@@ -211,7 +211,13 @@ function Footer() {
               <li key={c.label}>
                 <span className="footer__clabel">{c.label}</span>
                 {c.href ? (
-                  <a className="footer__cval footer__cval--link" href={c.href}>
+                  <a
+                    className="footer__cval footer__cval--link"
+                    href={c.href}
+                    {...(c.href.startsWith('http')
+                      ? { target: '_blank', rel: 'noreferrer noopener' }
+                      : {})}
+                  >
                     {c.value}
                   </a>
                 ) : (

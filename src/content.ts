@@ -138,7 +138,10 @@ export const content: Record<Lang, Copy> = {
       brand: 'EASY LABS · Studio produit',
       founder: 'Fondé par Gilles Fanuel PORPORTY',
       location: 'Lomé, Togo · Disponible pour des projets dans le monde entier.',
-      contact: [{ label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` }],
+      contact: [
+        { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+        { label: 'LinkedIn', value: 'in/gil-fanuel', href: 'https://www.linkedin.com/in/gil-fanuel/' },
+      ],
     },
   },
 
@@ -228,7 +231,10 @@ export const content: Record<Lang, Copy> = {
       brand: 'EASY LABS · Product Studio',
       founder: 'Founded by Gilles Fanuel PORPORTY',
       location: 'Lomé, Togo · Available for projects worldwide.',
-      contact: [{ label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` }],
+      contact: [
+        { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+        { label: 'LinkedIn', value: 'in/gil-fanuel', href: 'https://www.linkedin.com/in/gil-fanuel/' },
+      ],
     },
   },
 }
