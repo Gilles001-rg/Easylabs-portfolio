@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="EASY LABS">
+  <rect width="48" height="48" rx="8" fill="#12201a"/>
+  <!-- carré cuivre (module placé dans le système) : cellule bas-droite -->
+  <rect x="29.33" y="29.33" width="10.67" height="10.67" fill="#c8743c"/>
+  <!-- grille 3×3 -->
+  <g fill="none" stroke="#c8743c" stroke-width="1.4">
+    <rect x="8" y="8" width="32" height="32"/>
+    <line x1="18.67" y1="8" x2="18.67" y2="40"/>
+    <line x1="29.33" y1="8" x2="29.33" y2="40"/>
+    <line x1="8" y1="18.67" x2="40" y2="18.67"/>
+    <line x1="8" y1="29.33" x2="40" y2="29.33"/>
+  </g>
+  <!-- repères d'angle (registration marks) -->
+  <g fill="none" stroke="#ece7da" stroke-width="1.4">
+    <polyline points="4,11 4,4 11,4"/>
+    <polyline points="37,4 44,4 44,11"/>
+    <polyline points="44,37 44,44 37,44"/>
+    <polyline points="11,44 4,44 4,37"/>
+  </g>
+</svg>

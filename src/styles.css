@@ -1,0 +1,993 @@
+/* ============================================================
+   EASY LABS — « L'encre et le plan »
+   Tokens dérivés du système validé. Un seul accent chromatique
+   (safran) ; tout le reste vit dans la famille indigo.
+   ============================================================ */
+
+:root {
+  /* — Palette « Atelier nocturne : Forêt & Cuivre » — */
+  --encre: #12201a; /* fond principal : vert conifère profond (pas du navy) */
+  --encre-fond: #0e1813; /* sections en retrait, profondeur */
+  --encre-surf: #18271f; /* surfaces relevées (cartes) */
+  --trait: #2b4035; /* grille, lignes de cote, bordures */
+  --trait-fort: #3a5446; /* bordures au survol / focus */
+  --cuivre: #c8743c; /* accent principal : cuivre patiné (finition métal) */
+  --cuivre-sourd: #a85c2c; /* cuivre en retrait */
+  --verdigris: #5fa98c; /* 2e accent : vert-de-gris, détails structurels */
+  --papier: #ece7da; /* texte principal : os chaud */
+  --papier-att: #93a89a; /* texte secondaire, labels */
+
+  /* — Typographie — */
+  --font-display: 'Clash Display', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'General Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* — Échelle typographique fluide — */
+  --fs-hero: clamp(2.5rem, 6.2vw, 5.25rem);
+  --fs-h2: clamp(1.65rem, 3.4vw, 2.85rem);
+  --fs-h3: clamp(1.15rem, 1.8vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.3rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.075rem);
+  --fs-mono: 0.72rem;
+
+  /* — Structure — */
+  --rail-w: clamp(3.5rem, 9vw, 7rem);
+  --page-max: 86rem;
+  --pad-x: clamp(1.1rem, 4vw, 3.5rem);
+  --section-pad: clamp(3.5rem, 8vw, 7rem);
+  --col-gap: clamp(1rem, 3vw, 2.75rem);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--encre);
+  color: var(--papier);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+::selection {
+  background: var(--cuivre);
+  color: var(--encre);
+}
+
+/* ---------- Accessibilité ---------- */
+:focus-visible {
+  outline: 2px solid var(--cuivre);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  background: var(--cuivre);
+  color: var(--encre);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* ============================================================
+   PAGE & LAYOUT « plan à marge technique »
+   ============================================================ */
+.page {
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* Grille [marge | contenu] partagée par toutes les sections */
+.section__grid {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+}
+
+.section {
+  border-top: 1px solid var(--trait);
+}
+.section__content {
+  padding-block: var(--section-pad);
+  min-width: 0;
+}
+
+/* La marge technique : hairline + ruler de mesure + libellés mono */
+.rail {
+  position: relative;
+  border-right: 1px solid var(--trait);
+  padding-block: var(--section-pad);
+  padding-right: 0.6rem;
+  /* ruler : petits ticks réguliers le long du bord droit */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--trait) 0,
+    var(--trait) 1px,
+    transparent 1px,
+    transparent 28px
+  );
+  background-position: right 0 top 0;
+  background-size: 7px 100%;
+  background-repeat: no-repeat;
+}
+.rail__tag,
+.rail__coord {
+  position: sticky;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--papier-att);
+}
+.rail__tag {
+  top: 1.5rem;
+}
+.rail__coord {
+  position: absolute;
+  bottom: var(--section-pad);
+  left: 0;
+  color: var(--trait-fort);
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--encre) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--trait);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.brand__logo {
+  height: 2.6rem;
+  width: auto;
+  display: block;
+}
+.nav {
+  display: flex;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+  margin-left: auto;
+  font-size: 0.95rem;
+}
+.nav a {
+  color: var(--papier-att);
+  position: relative;
+  padding-block: 0.2rem;
+  transition: color 0.2s ease;
+}
+.nav a:hover {
+  color: var(--papier);
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--cuivre);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Sélecteur de langue — liste déroulante */
+.lang {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+.lang__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 1px solid var(--trait);
+  border-radius: var(--radius-sm);
+  color: var(--papier);
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.65rem;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.lang__trigger:hover {
+  border-color: var(--trait-fort);
+}
+.lang__chevron {
+  width: 0.6rem;
+  height: 0.4rem;
+  color: var(--papier-att);
+  transition: transform 0.2s ease;
+}
+.lang__trigger[aria-expanded='true'] .lang__chevron {
+  transform: rotate(180deg);
+}
+.lang__menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 60;
+  min-width: 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  background: var(--encre-surf);
+  border: 1px solid var(--trait);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+  animation: lang-in 0.16s ease;
+}
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.lang__option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--papier-att);
+  font: inherit;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.lang__option:hover {
+  background: color-mix(in srgb, var(--papier) 7%, transparent);
+  color: var(--papier);
+}
+.lang__option-short {
+  color: var(--trait-fort);
+}
+.lang__option.is-active {
+  color: var(--cuivre);
+}
+.lang__option.is-active .lang__option-short {
+  color: var(--cuivre);
+}
+
+/* ============================================================
+   HERO + SIGNATURE « le plan qui se dessine »
+   Une seule séquence orchestrée, jouée une fois au chargement.
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+/* Grille de coordonnées qui apparaît en fondu */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--trait) 1px, transparent 1px),
+    linear-gradient(90deg, var(--trait) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  /* masque radial : la grille est dense au centre, s'efface aux bords */
+  -webkit-mask-image: radial-gradient(120% 80% at 35% 38%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(120% 80% at 35% 38%, #000 0%, transparent 72%);
+  opacity: 0;
+  animation: grid-in 0.9s ease 0.1s forwards;
+}
+
+.hero__frame {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
+  max-width: 56rem;
+}
+
+/* Marques de repère d'angle (registration marks) */
+.reg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  animation: reg-in 0.5s ease forwards;
+}
+.reg::before,
+.reg::after {
+  content: '';
+  position: absolute;
+  background: var(--verdigris);
+}
+.reg::before {
+  width: 100%;
+  height: 1.5px;
+  top: 0;
+}
+.reg::after {
+  width: 1.5px;
+  height: 100%;
+  left: 0;
+}
+.hero__frame > .reg--tl {
+  top: 0;
+  left: 0;
+  animation-delay: 0.5s;
+}
+.hero__frame > .reg--tr {
+  top: 0;
+  right: 0;
+  transform: rotate(90deg);
+  animation-delay: 0.6s;
+}
+.hero__frame > .reg--br {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+  animation-delay: 0.7s;
+}
+.hero__frame > .reg--bl {
+  bottom: 0;
+  left: 0;
+  transform: rotate(270deg);
+  animation-delay: 0.8s;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--papier-att);
+  opacity: 0;
+  animation: fade-up 0.7s ease 0.3s forwards;
+}
+
+/* Ligne de cote qui se trace */
+.cote {
+  position: relative;
+  margin: 1.1rem 0 1.4rem;
+  height: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+.cote__line {
+  position: relative;
+  height: 1px;
+  width: min(20rem, 60%);
+  background: var(--cuivre);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cote-draw 0.7s cubic-bezier(0.4, 0, 0.1, 1) 0.95s forwards;
+}
+.cote__line::before,
+.cote__line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 8px;
+  background: var(--cuivre);
+  transform: translateY(-50%);
+}
+.cote__line::before {
+  left: 0;
+}
+.cote__line::after {
+  right: 0;
+}
+.cote__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cuivre);
+  margin-left: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  animation: fade-up 0.6s ease 1.45s forwards;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.55s forwards;
+}
+.accent {
+  color: var(--cuivre);
+  position: relative;
+}
+
+.hero__sub {
+  margin-top: 1.6rem;
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  color: var(--papier-att);
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.75s forwards;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.95s forwards;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn span {
+  transition: transform 0.2s ease;
+}
+.btn:hover span {
+  transform: translateX(3px);
+}
+.btn--solid {
+  background: var(--cuivre);
+  color: var(--encre);
+}
+.btn--solid:hover {
+  background: #db8a4e;
+  transform: translateY(-2px);
+}
+.btn--ghost {
+  border-color: var(--trait-fort);
+  color: var(--papier);
+}
+.btn--ghost:hover {
+  border-color: var(--cuivre);
+  color: var(--cuivre);
+}
+.btn--lg {
+  padding: 1.05rem 1.8rem;
+  font-size: 1.05rem;
+}
+
+/* ---------- Titres de section ---------- */
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  max-width: 22ch;
+}
+
+/* ============================================================
+   OFFRES (les « trois façons » — numérotation légitime)
+   ============================================================ */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.offer {
+  background: var(--encre-surf);
+  border: 1px solid var(--trait);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 2.2vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.offer:hover {
+  transform: translateY(-4px);
+  border-color: var(--trait-fort);
+}
+.offer--lead {
+  border-color: color-mix(in srgb, var(--cuivre) 55%, var(--trait));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--cuivre) 9%, var(--encre-surf)),
+    var(--encre-surf)
+  );
+}
+.offer__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.offer__index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--cuivre);
+}
+.offer__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  flex: 1;
+}
+.offer__badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--encre);
+  background: var(--cuivre);
+  padding: 0.2rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.offer__body {
+  color: var(--papier-att);
+  font-size: 0.98rem;
+}
+
+/* ============================================================
+   RÉALISATIONS (emphase sur les captures)
+   ============================================================ */
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+}
+.work {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.work--flip .shot {
+  order: 2;
+}
+
+/* Cadre « fiche technique » des captures */
+.shot {
+  margin: 0;
+}
+.shot__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--encre-fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--radius);
+  padding: 14px;
+  overflow: hidden;
+}
+.shot .reg {
+  opacity: 1;
+  animation: none;
+  width: 11px;
+  height: 11px;
+}
+.shot .reg::before,
+.shot .reg::after {
+  background: var(--trait-fort);
+}
+.shot .reg--tl {
+  top: 6px;
+  left: 6px;
+}
+.shot .reg--tr {
+  top: 6px;
+  right: 6px;
+  transform: rotate(90deg);
+}
+.shot .reg--br {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+.shot .reg--bl {
+  bottom: 6px;
+  left: 6px;
+  transform: rotate(270deg);
+}
+.shot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+/* Filigrane « données de démonstration » sur les captures concernées (CAE) */
+.shot__watermark {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--papier);
+  background: color-mix(in srgb, var(--encre-fond) 82%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid color-mix(in srgb, var(--cuivre) 55%, transparent);
+  border-radius: 99px;
+  padding: 0.3rem 0.7rem;
+}
+.shot__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--papier-att);
+  letter-spacing: 0.06em;
+}
+
+.work__kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cuivre);
+}
+.work__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin-top: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.work__desc {
+  margin-top: 0.9rem;
+  color: var(--papier-att);
+}
+.work__stack {
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--papier-att);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--trait);
+}
+.work__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: var(--cuivre);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.work__link span {
+  transition: transform 0.2s ease;
+}
+.work__link:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================================
+   POURQUOI
+   ============================================================ */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.why__lead {
+  margin-top: 1.2rem;
+  font-size: var(--fs-lead);
+  color: var(--papier-att);
+  max-width: 36ch;
+}
+.why__points {
+  display: flex;
+  flex-direction: column;
+}
+.why__point {
+  display: flex;
+  gap: 0.9rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--trait);
+}
+.why__point:last-child {
+  border-bottom: 1px solid var(--trait);
+}
+.why__mark {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.5rem;
+  border: 1px solid var(--verdigris);
+  position: relative;
+}
+.why__mark::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--verdigris);
+}
+.why__point strong {
+  color: var(--papier);
+  font-weight: 600;
+}
+.why__point span:last-child {
+  color: var(--papier-att);
+}
+
+/* ============================================================
+   CTA FINAL
+   ============================================================ */
+.section--cta {
+  background: var(--encre-fond);
+}
+.cta {
+  text-align: center;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+}
+.cta__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.cta__text {
+  margin-top: 1.1rem;
+  color: var(--papier-att);
+  font-size: var(--fs-lead);
+}
+.cta .btn {
+  margin-top: 2rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--trait);
+}
+.footer__content {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.75rem 3rem;
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.footer__logo {
+  height: 1.9rem;
+  width: auto;
+  display: block;
+}
+.footer__founder {
+  color: var(--papier);
+  font-size: 0.95rem;
+}
+.footer__loc {
+  color: var(--papier-att);
+  font-size: 0.9rem;
+  max-width: 44ch;
+}
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: right;
+}
+.footer__contact li {
+  display: flex;
+  flex-direction: column;
+}
+.footer__clabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--trait-fort);
+}
+.footer__cval {
+  color: var(--papier);
+}
+a.footer__cval--link {
+  transition: color 0.2s ease;
+}
+a.footer__cval--link:hover {
+  color: var(--cuivre);
+}
+
+/* ============================================================
+   KEYFRAMES (signature)
+   ============================================================ */
+@keyframes grid-in {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes reg-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cote-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 880px) {
+  .work,
+  .why,
+  .offers {
+    grid-template-columns: 1fr;
+  }
+  .work--flip .shot {
+    order: 0;
+  }
+  .offers {
+    gap: 1rem;
+  }
+  .footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer__contact {
+    text-align: left;
+  }
+}
+
+@media (max-width: 620px) {
+  /* La marge technique se replie : son libellé passe au-dessus du contenu */
+  .section__grid {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    border-right: none;
+    border-bottom: 1px solid var(--trait);
+    background: none;
+    padding-block: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .rail__tag,
+  .rail__coord {
+    position: static;
+  }
+  .rail--hero {
+    display: flex;
+  }
+  .nav {
+    display: none;
+  }
+  /* La nav masquée : on pousse le sélecteur de langue au bord droit */
+  .lang {
+    margin-left: auto;
+  }
+  .topbar {
+    gap: 1rem;
+  }
+}
+
+/* ============================================================
+   prefers-reduced-motion : on montre l'état final, sans séquence
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero__grid {
+    opacity: 0.55;
+  }
+  .reg,
+  .hero__eyebrow,
+  .hero__title,
+  .hero__sub,
+  .hero__cta,
+  .cote__label {
+    opacity: 1;
+    transform: none;
+  }
+  .cote__line {
+    transform: scaleX(1);
+  }
+}
