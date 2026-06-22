@@ -62,7 +62,7 @@ export const content: Record<Lang, Copy> = {
       eyebrow: 'EASY LABS · Studio produit',
       titleLead: 'Des plateformes complètes, livrées prêtes à ',
       titleAccent: 'encaisser.',
-      sub: "Je conçois et développe des applications web et e-commerce fonctionnelles, avec paiement intégré et console d'administration, pour fondateurs qui veulent lancer vite, sans équipe technique.",
+      sub: "Je conçois et développe des applications web et e-commerce fonctionnelles, avec paiement intégré et console d'administration, pour les fondateurs qui veulent lancer vite, sans équipe technique.",
       cta1: 'Voir mes réalisations',
       cta2: 'Discutons de votre projet',
       sequenceLabel: 'mise en service',
@@ -79,7 +79,7 @@ export const content: Record<Lang, Copy> = {
           index: '02',
           name: 'MVP + Paiements',
           badge: 'le plus demandé',
-          body: "Tout le MVP Sprint, plus l'intégration d'un paiement réel : carte bancaire (Stripe) pour l'international, ou crypto / mobile money selon votre marché. Votre produit encaisse dès le premier jour.",
+          body: "Tout le MVP Sprint, plus l'intégration d'un paiement réel : carte bancaire (Stripe) pour l'international, ou crypto / Mobile Money selon votre marché. Votre produit encaisse dès le premier jour.",
         },
         {
           index: '03',
@@ -179,7 +179,7 @@ export const content: Record<Lang, Copy> = {
           index: '02',
           name: 'MVP + Payments',
           badge: 'most popular',
-          body: 'Everything in MVP Sprint, plus real payment integration: card payments (Stripe) for international markets, or crypto / mobile money depending on yours. Your product takes money from day one.',
+          body: 'Everything in MVP Sprint, plus real payment integration: card payments (Stripe) for international markets, or crypto / Mobile Money depending on your market. Your product takes money from day one.',
         },
         {
           index: '03',
