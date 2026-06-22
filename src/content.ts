@@ -127,7 +127,7 @@ export const content: Record<Lang, Copy> = {
       title: 'Pas une maquette. Un produit que vous pilotez.',
       lead: "La plupart des prestataires livrent une façade jolie mais figée. Vous revenez les voir pour le moindre changement. Je livre des plateformes autonomes : une interface publique et une console d'administration depuis laquelle vous gérez votre contenu, vos prix et vos utilisateurs vous-même.",
       points: [
-        { label: 'Produit complet', text: 'façade + back-office, pas seulement une vitrine.' },
+        { label: 'Produit complet', text: 'interface publique + back-office, pas seulement une vitrine.' },
         { label: 'Paiement intégré', text: 'votre produit encaisse réellement, dès le lancement.' },
         { label: 'Vous gardez le contrôle', text: 'votre infrastructure, vos comptes, vos données.' },
         { label: 'Bilingue & international', text: 'je travaille en français et en anglais.' },
@@ -178,7 +178,7 @@ export const content: Record<Lang, Copy> = {
         {
           index: '02',
           name: 'MVP + Payments',
-          badge: 'most popular',
+          badge: 'most requested',
           body: 'Everything in MVP Sprint, plus real payment integration: card payments (Stripe) for international markets, or crypto / Mobile Money depending on your market. Your product takes money from day one.',
         },
         {
@@ -235,7 +235,7 @@ export const content: Record<Lang, Copy> = {
     },
     cta: {
       title: "Got an idea? Let's talk.",
-      text: "Tell me about your project in a few lines. I'll come back with a concrete first direction, not a generic quote.",
+      text: "Tell me about your project in a few lines. I'll come back with a concrete first idea, not a generic quote.",
       button: 'Start the conversation',
     },
     footer: {
