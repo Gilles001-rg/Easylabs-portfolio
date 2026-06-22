@@ -50,6 +50,10 @@ export interface Copy {
 }
 
 const EMAIL = 'Easygroupe12@gmail.com'
+const WHATSAPP_NUMBER = '22890232626'
+const WHATSAPP_DISPLAY = '+228 90 23 26 26'
+const waLink = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
 export const content: Record<Lang, Copy> = {
   fr: {
@@ -140,6 +144,13 @@ export const content: Record<Lang, Copy> = {
       location: 'Lomé, Togo · Disponible pour des projets dans le monde entier.',
       contact: [
         { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+        {
+          label: 'WhatsApp',
+          value: WHATSAPP_DISPLAY,
+          href: waLink(
+            "Bonjour Gilles, je vous contacte depuis votre portfolio EASY LABS. J'aimerais discuter d'un projet avec vous.",
+          ),
+        },
         { label: 'LinkedIn', value: 'in/gil-fanuel', href: 'https://www.linkedin.com/in/gil-fanuel/' },
       ],
     },
@@ -233,6 +244,13 @@ export const content: Record<Lang, Copy> = {
       location: 'Lomé, Togo · Available for projects worldwide.',
       contact: [
         { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+        {
+          label: 'WhatsApp',
+          value: WHATSAPP_DISPLAY,
+          href: waLink(
+            "Hello Gilles, I'm reaching out from your EASY LABS portfolio. I'd like to discuss a project with you.",
+          ),
+        },
         { label: 'LinkedIn', value: 'in/gil-fanuel', href: 'https://www.linkedin.com/in/gil-fanuel/' },
       ],
     },
